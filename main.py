@@ -1,8 +1,11 @@
 """Print the one text message a dog would send its owner.
 
-The dog has spotted a rival in the oven door. The rival copies every
-bark, so the dog is reporting the incident and holding its ground in
-the staring contest that followed.
+Why this line: the dog has spotted a rival in the oven door -- its own
+reflection. The rival copies every bark, so the dog reports the incident
+like a text to its owner, counts the copies (40, precise and aggrieved),
+and closes by holding its ground in the staring contest that followed:
+it still has not blinked. One deadpan report, one punchline, no setup
+wasted -- the whole joke lands in a single text-sized message.
 """
 
 import os
@@ -21,6 +24,13 @@ def output_path():
 
 
 def main():
+    # Guard: a text message must be non-empty and fit one SMS segment.
+    if not 1 <= len(LINE) <= 160:
+        raise ValueError(
+            f"LINE must be 1-160 characters, got {len(LINE)}"
+        )
+    if "\n" in LINE:
+        raise ValueError("LINE must be a single line")
     with open(output_path(), "w", encoding="utf-8") as handle:
         handle.write(LINE + "\n")
 
